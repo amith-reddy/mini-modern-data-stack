@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: stg_users
+    description: "Staging layer for users data"
+    columns:
+      - name: user_id
+        description: "Unique user identifier"
+        tests:
+          - not_null
+          - unique
+      - name: email
+        description: "User email address"
+        tests:
+          - not_null
+      - name: full_name
+        description: "User full name"
+      - name: country
+        description: "User country (normalized to uppercase)"
+      - name: created_at
+        description: "User creation timestamp"
+      - name: signup_date
+        description: "User signup date (derived from created_at)"
+
+  - name: stg_orders
+    description: "Staging layer for orders data"
+    columns:
+      - name: order_id
+        description: "Unique order identifier"
+        tests:
+          - not_null
+          - unique
+      - name: user_id
+        description: "Foreign key to users"
+        tests:
+          - not_null
+      - name: amount
+        description: "Order amount"
+        tests:
+          - not_null
+      - name: currency
+        description: "Order currency code"
+      - name: status
+        description: "Order status"
+        tests:
+          - accepted_values:
+              values: ['created', 'paid', 'shipped', 'cancelled', 'refunded']
+      - name: ordered_at
+        description: "Order timestamp"
+
+
+
+
