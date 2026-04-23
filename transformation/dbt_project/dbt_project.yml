@@ -1,0 +1,28 @@
+name: 'mini_modern_data_stack'
+version: '1.0.0'
+config-version: 2
+
+profile: 'mini_modern_data_stack'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  mini_modern_data_stack:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+vars:
+  warehouse_path: "/Users/sahithichandrakanchi/Projects/mini-modern-data-stack/data/warehouse.duckdb"
+

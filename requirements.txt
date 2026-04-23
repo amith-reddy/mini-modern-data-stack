@@ -1,0 +1,11 @@
+faker==24.0.0
+pandas==2.1.4
+pyarrow==14.0.2
+duckdb==0.10.0
+dbt-core==1.7.13
+dbt-duckdb==1.7.2
+prefect>=3.0.0,<4.0.0
+
+
+
+

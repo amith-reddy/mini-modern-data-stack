@@ -1,0 +1,10 @@
+mini_modern_data_stack:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "/Users/sahithichandrakanchi/Projects/mini-modern-data-stack/data/warehouse.duckdb"
+      extensions:
+        - httpfs
+        - parquet
+

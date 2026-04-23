@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: dim_users
+    description: "User dimension table with validated data"
+    columns:
+      - name: user_id
+        description: "Unique user identifier"
+        tests:
+          - not_null
+          - unique
+      - name: email
+        description: "Validated user email"
+        tests:
+          - not_null
+      - name: full_name
+        description: "User full name"
+      - name: country
+        description: "User country (ISO-like uppercase)"
+      - name: signup_date
+        description: "User signup date"
+      - name: created_at
+        description: "User creation timestamp"
+      - name: has_valid_email
+        description: "Boolean flag indicating if email format is valid"
+
+  - name: fct_orders
+    description: "Orders fact table with user context"
+    columns:
+      - name: order_key
+        description: "Surrogate key for order"
+        tests:
+          - not_null
+          - unique
+      - name: order_id
+        description: "Business key for order"
+        tests:
+          - not_null
+          - unique
+      - name: user_id
+        description: "Foreign key to dim_users"
+        tests:
+          - not_null
+      - name: amount
+        description: "Order amount (numeric)"
+        tests:
+          - not_null
+      - name: currency
+        description: "Order currency code"
+      - name: status
+        description: "Order status"
+        tests:
+          - accepted_values:
+              values: ['created', 'paid', 'shipped', 'cancelled', 'refunded']
+      - name: ordered_at
+        description: "Order timestamp"
+      - name: user_country
+        description: "Country from user dimension"
+      - name: user_signup_date
+        description: "User signup date"
+      - name: order_date
+        description: "Order date (derived from ordered_at)"
+
+
+
+
